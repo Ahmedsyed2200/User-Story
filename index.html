@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Story Manager</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- List View -->
+      <div id="list-view" class="view active">
+        <div class="list-header">
+          <h1>User Stories</h1>
+          <button id="create-new-btn" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Create New Story
+          </button>
+        </div>
+        <div class="stories-grid" id="stories-grid">
+          <!-- Stories will be injected here -->
+        </div>
+      </div>
+
+      <!-- Editor View -->
+      <div id="editor-view" class="view">
+        <div class="editor-header">
+          <button id="back-btn" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-left"></i> Back
+          </button>
+          <button id="save-btn" class="btn btn-success">
+            <i class="fa-solid fa-floppy-disk"></i> Save Story
+          </button>
+        </div>
+
+        <div class="editor-layout single-column">
+          <div class="story-title-container">
+            <input
+              type="text"
+              id="story-name-input"
+              class="story-title-input"
+              placeholder="Enter story name"
+            />
+          </div>
+
+          <!-- Left Column equivalents now just flow normally -->
+          <div class="card story-card">
+            <!-- Light Purple BG -->
+            <h3 class="card-supertitle">USER STORY</h3>
+            <div class="form-row">
+              <label class="purple-text">As a</label>
+              <input type="text" id="as-a-input" placeholder="stakeholder" />
+            </div>
+            <div class="form-row">
+              <label class="purple-text">I want to</label>
+              <input type="text" id="i-want-to-input" placeholder="task" />
+            </div>
+            <div class="form-row">
+              <label class="purple-text">So that</label>
+              <input
+                type="text"
+                id="so-that-input"
+                placeholder="desired result"
+              />
+            </div>
+          </div>
+
+          <div class="card criteria-card">
+            <!-- Light Green BG -->
+            <h3 class="dark-green-text">ACCEPTANCE CRITERIA</h3>
+            <div id="criteria-list">
+              <!-- Criteria items will be injected here -->
+            </div>
+            <button id="add-criteria-btn" class="btn-text green-text">
+              <i class="fa-solid fa-plus"></i> Add criteria
+            </button>
+          </div>
+
+          <!-- Bottom Fields (Importance & Estimate) -->
+          <div class="bottom-fields-row">
+            <div class="form-group importance-group">
+              <label class="compact-label">IMPORTANCE</label>
+              <select id="importance-select" class="editt bottom-select">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="critical">critical</option>
+              </select>
+            </div>
+            <div class="form-group estimate-group">
+              <label class="compact-label">ESTIMATE</label>
+              <input
+                type="number"
+                id="estimate-input"
+                class="bottom-input"
+                placeholder="Story points"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden template for criteria item -->
+    <template id="criteria-template">
+      <div class="criteria-item">
+        <i class="fa-solid fa-star star-icon"></i>
+        <textarea
+          class="criteria-input"
+          placeholder="Acceptance criteria..."
+          rows="1"
+        ></textarea>
+        <button class="remove-criteria-btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </template>
+
+    <script src="main.js"></script>
+  </body>
+</html>
